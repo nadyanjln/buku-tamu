@@ -31,8 +31,22 @@
 							<img src="<?php echo $foto; ?>" alt="foto" style="width:120px;height:120px;object-fit:cover;border-radius:50%;background:#e0e4ea;margin-bottom:20px;" onerror="this.onerror=null;this.src='<?php echo base_url('assets/dist/img/default-avatar.svg'); ?>';" />
 							<h3 class="txt-dark mb-10">Halo, <?php echo htmlspecialchars($tamu->nama); ?>!</h3>
 							<h5 class="txt-success mb-20"><i class="fa fa-check-circle"></i> Anda sudah berhasil check-in</h5>
+							<?php
+								$timestamp_raw = $tamu->kehadiran;
+								$timestamp_tampil = '-';
+								if (!empty($timestamp_raw)) {
+									$parsed_time = strtotime($timestamp_raw);
+									if ($parsed_time !== false) {
+										$timestamp_tampil = date('d M Y, H:i:s', $parsed_time) . ' WIB';
+									}
+								}
+							?>
 							<p class="txt-grey">Waktu kehadiran tercatat:</p>
-							<p style="font-size:18px;"><strong><?php echo $tamu->kehadiran; ?></strong></p>
+							<div style="display:inline-block;background:#E8F5E9;border:1px solid #A5D6A7;border-radius:10px;padding:10px 16px;">
+								<p style="margin:0;font-size:22px;color:#1B5E20;font-weight:700;letter-spacing:0.4px;">
+									<?php echo $timestamp_tampil; ?>
+								</p>
+							</div>
 							<hr/>
 							<a href="<?php echo base_url('logintamu/logout'); ?>" class="btn btn-primary btn-rounded">Logout</a>
 						</div>

@@ -4,6 +4,10 @@ class Beranda extends CI_Controller {
   public function __construct(){
     parent::__construct();
     $this->load->model('Mtamu');
+    if($this->session->userdata('status') !== 'login'){
+      redirect('login');
+      return;
+    }
   }
   public function index(){
     date_default_timezone_set('Asia/Bangkok');

@@ -33,6 +33,7 @@ class LoginTamu extends CI_Controller {
     }
 
     $this->Mtamu->mark_kehadiran($tamu->id_tamu);
+    $this->session->sess_regenerate(TRUE);
 
     $this->session->set_userdata(array(
       'tamu_id' => $tamu->id_tamu,

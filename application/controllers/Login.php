@@ -7,6 +7,10 @@ class Login extends CI_Controller {
 	}
 
 	public function index(){
+		if($this->session->userdata('status') === 'login'){
+			redirect('beranda');
+			return;
+		}
 		$this->load->view('login');
 	}
 
@@ -20,6 +24,8 @@ class Login extends CI_Controller {
 			);
 		$cek = $this->Mlogin->cek_login("admin",$where)->num_rows();
 		if($cek > 0){
+			$this->session->sess_regenerate(TRUE);
+			$this->session->unset_userdata(array('tamu_id'));
  
 			$data_session = array(
 				'nama' => $username,
@@ -41,6 +47,5 @@ class Login extends CI_Controller {
 	}
 
 }
-
 
 
